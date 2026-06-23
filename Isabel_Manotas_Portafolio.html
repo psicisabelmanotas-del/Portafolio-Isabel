@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isabel Cristina Manotas Núñez — Portafolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B2A4A;
+    --ink-soft:#3D4B68;
+    --sage:#6E7F6A;
+    --sage-light:#E4E9DF;
+    --amber:#C68A35;
+    --amber-light:#F4E3C4;
+    --paper:#FAF7F1;
+    --paper-deep:#F1ECE2;
+    --line: rgba(27,42,74,0.14);
+    --serif: 'Lora', Georgia, serif;
+    --sans: 'IBM Plex Sans', -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:920px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- HEADER NAV ---------- */
+  header.topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,247,241,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex; justify-content:space-between; align-items:center; height:64px;}
+  .brandmark{font-family:var(--mono); font-size:13px; letter-spacing:0.08em; color:var(--ink-soft);}
+  nav.links{display:flex; gap:28px; font-size:14px; font-weight:500;}
+  nav.links a{text-decoration:none; color:var(--ink-soft); border-bottom:1px solid transparent; padding-bottom:3px; transition:border-color .2s, color .2s;}
+  nav.links a:hover, nav.links a:focus-visible{color:var(--ink); border-color:var(--amber);}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:96px 0 72px; position:relative; overflow:hidden;}
+  .hero::before{
+    content:"";
+    position:absolute; right:-120px; top:-160px;
+    width:420px; height:420px; border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, var(--sage-light) 0%, transparent 70%);
+    z-index:0;
+  }
+  .hero-inner{position:relative; z-index:1;}
+  .eyebrow{
+    font-family:var(--mono); font-size:13px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--sage); margin-bottom:18px; display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);display:inline-block;}
+  h1.name{
+    font-family:var(--serif); font-weight:600; font-size:clamp(40px,6vw,58px);
+    line-height:1.05; letter-spacing:-0.01em; color:var(--ink); max-width:680px;
+  }
+  .role-line{
+    font-family:var(--serif); font-style:italic; font-size:clamp(19px,2.4vw,23px);
+    color:var(--ink-soft); margin-top:14px; max-width:600px;
+  }
+  .thesis{
+    margin-top:34px; font-size:17px; max-width:580px; color:var(--ink-soft);
+  }
+  .thesis strong{color:var(--ink); font-weight:600;}
+  .hero-meta{
+    margin-top:38px; display:flex; flex-wrap:wrap; gap:10px 22px; font-size:14px; color:var(--ink-soft);
+  }
+  .hero-meta span{display:flex; align-items:center; gap:7px;}
+  .hero-meta a{text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px;}
+  .hero-meta a:hover{text-decoration-color:var(--amber);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:64px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:8px;}
+  .sec-num{font-family:var(--mono); font-size:13px; color:var(--amber); letter-spacing:0.05em;}
+  h2{
+    font-family:var(--serif); font-weight:600; font-size:clamp(26px,3.4vw,32px); color:var(--ink);
+  }
+  .sec-sub{font-size:15px; color:var(--ink-soft); max-width:620px; margin-bottom:36px; margin-top:6px;}
+
+  /* ---------- FICHA (signature element) ---------- */
+  .ficha{
+    display:grid; grid-template-columns:168px 1fr; gap:0 28px;
+    padding:26px 0; border-bottom:1px solid var(--line);
+  }
+  .ficha:last-child{border-bottom:none;}
+  .ficha-label{
+    font-family:var(--mono); font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--sage); padding-top:3px;
+  }
+  .ficha-role{font-family:var(--serif); font-weight:600; font-size:19px; color:var(--ink);}
+  .ficha-org{font-size:14px; color:var(--ink-soft); margin-top:2px;}
+  .ficha-period{font-family:var(--mono); font-size:12px; color:var(--ink-soft); margin-top:3px;}
+  .ficha-points{margin-top:14px; padding-left:0; list-style:none;}
+  .ficha-points li{
+    position:relative; padding-left:18px; margin-bottom:8px; font-size:15px; color:var(--ink-soft);
+  }
+  .ficha-points li::before{
+    content:"–"; position:absolute; left:0; color:var(--amber); font-weight:600;
+  }
+  .ficha-tags{margin-top:14px; display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{
+    font-family:var(--mono); font-size:11.5px; padding:4px 10px; border-radius:3px;
+    background:var(--sage-light); color:var(--ink-soft); border:1px solid transparent;
+  }
+  .tag.amber{background:var(--amber-light); color:#7A5419;}
+
+  @media (max-width:640px){
+    .ficha{grid-template-columns:1fr; gap:6px;}
+    .ficha-label{padding-top:0;}
+  }
+
+  /* ---------- DUAL TRACK (Diagnóstico / Resultado) ---------- */
+  .track-grid{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); border-radius:6px; overflow:hidden;}
+  .track{padding:28px 26px;}
+  .track.clinico{background:var(--sage-light); border-right:1px solid var(--line);}
+  .track.tech{background:var(--amber-light);}
+  .track-head{
+    font-family:var(--mono); font-size:12px; text-transform:uppercase; letter-spacing:0.07em;
+    margin-bottom:14px; color:var(--ink-soft); display:flex; align-items:center; gap:8px;
+  }
+  .track ul{list-style:none; padding:0;}
+  .track li{font-size:14.5px; margin-bottom:10px; padding-left:16px; position:relative; color:var(--ink-soft);}
+  .track li::before{content:"▸"; position:absolute; left:0; color:var(--ink-soft); opacity:.6;}
+  @media (max-width:640px){
+    .track-grid{grid-template-columns:1fr;}
+    .track.clinico{border-right:none; border-bottom:1px solid var(--line);}
+  }
+
+  /* ---------- SKILLS GRID ---------- */
+  .skills-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  .skill-card{
+    border:1px solid var(--line); border-radius:6px; padding:22px 20px; background:#fff;
+  }
+  .skill-card h3{
+    font-family:var(--serif); font-size:16.5px; font-weight:600; margin-bottom:10px; color:var(--ink);
+  }
+  .skill-card p{font-size:13.5px; color:var(--ink-soft);}
+  @media (max-width:760px){ .skills-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .skills-grid{grid-template-columns:1fr;} }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-row{display:flex; justify-content:space-between; gap:20px; padding:16px 0; border-bottom:1px solid var(--line); font-size:14.5px;}
+  .edu-row:last-child{border-bottom:none;}
+  .edu-row .deg{font-weight:600; color:var(--ink);}
+  .edu-row .org{color:var(--ink-soft);}
+  .edu-row .yr{font-family:var(--mono); font-size:12.5px; color:var(--sage); white-space:nowrap;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{padding:64px 0 80px;}
+  .contact-card{
+    background:var(--ink); color:var(--paper); border-radius:10px; padding:48px 44px;
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;
+  }
+  .contact-card h2{color:var(--paper); font-size:clamp(24px,3vw,30px);}
+  .contact-card p{color:#C7CCDA; font-size:14.5px; margin-top:10px; max-width:380px;}
+  .contact-links{display:flex; flex-direction:column; gap:10px; font-size:14.5px;}
+  .contact-links a{text-decoration:none; color:var(--paper); border-bottom:1px solid rgba(250,247,241,0.3); padding-bottom:2px;}
+  .contact-links a:hover{border-color:var(--amber);}
+  .fine{margin-top:36px; font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); text-align:center;}
+
+  @media (max-width:640px){
+    .wrap{padding:0 20px;}
+    nav.links{gap:16px; font-size:13px;}
+    .contact-card{flex-direction:column; align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brandmark">I. MANOTAS NÚÑEZ</div>
+    <nav class="links">
+      <a href="#enfoque">Enfoque</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#competencias">Competencias</a>
+      <a href="#formacion">Formación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="eyebrow"><span class="dot"></span>PERFIL · PSICOLOGÍA CLÍNICA + IT SOURCING</div>
+    <h1 class="name">Isabel Cristina<br>Manotas Núñez</h1>
+    <p class="role-line">Evalúo personas para dos propósitos: diagnosticar su bienestar y diagnosticar su fit con un equipo.</p>
+    <p class="thesis">
+      Psicóloga clínica integrativa que aplica el <strong>rigor del análisis comportamental</strong> a la
+      adquisición de talento tecnológico. Donde otros revisan un CV, yo evalúo motivación, resiliencia
+      y compatibilidad cultural — el mismo instrumento, aplicado a un consultorio o a un pipeline de candidatos.
+    </p>
+    <div class="hero-meta">
+      <span>📍 Medellín, Colombia (Remoto)</span>
+      <span>✉️ <a href="mailto:isabel.manotasnu@amigo.edu.co">isabel.manotasnu@amigo.edu.co</a></span>
+      <span>🔗 <a href="https://www.linkedin.com/in/isabelcristina-manotas-n%C3%BA%C3%B1ez-473b721a0" target="_blank" rel="noopener">LinkedIn</a></span>
+      <span>🌐 Inglés C1 (EF SET 63/100)</span>
+    </div>
+  </div>
+</section>
+
+<section id="enfoque">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">01</span><h2>Dos disciplinas, un mismo instrumento</h2></div>
+    <p class="sec-sub">Cada evaluación —clínica o de talento— responde a la misma pregunta: ¿qué hace que esta persona funcione bien en este contexto? Así se traduce una disciplina en la otra.</p>
+
+    <div class="track-grid">
+      <div class="track clinico">
+        <div class="track-head">🩺 Lectura clínica</div>
+        <ul>
+          <li>Diseño de planes psicoterapéuticos individualizados</li>
+          <li>Evaluación de riesgo psicosocial y resiliencia</li>
+          <li>Primeros Auxilios Psicológicos (PAP – OPS)</li>
+          <li>Programas de Promoción y Prevención en salud mental</li>
+        </ul>
+      </div>
+      <div class="track tech">
+        <div class="track-head">🎯 Traducción a talento</div>
+        <ul>
+          <li>Entrevistas de profundidad por competencias</li>
+          <li>Behavioral screening y análisis de fit cultural</li>
+          <li>Detección temprana de riesgo de rotación</li>
+          <li>Diseño de experiencia del candidato de alta calidad</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Experiencia</h2></div>
+    <p class="sec-sub">Ordenada por relevancia para adquisición de talento e IT Sourcing; la práctica clínica corre en paralelo y se detalla al final de cada bloque.</p>
+
+    <div class="ficha">
+      <div class="ficha-label">IT Sourcing</div>
+      <div>
+        <div class="ficha-role">IT Sourcer</div>
+        <div class="ficha-org">Hays</div>
+        <div class="ficha-period">ENE 2025 – DIC 2025 · REMOTO</div>
+        <ul class="ficha-points">
+          <li>Identificación y mapeo de talento tecnológico mediante sourcing activo y búsqueda booleana.</li>
+          <li>Entrevistas por competencias para asegurar fit cultural y alineación con objetivos organizacionales.</li>
+          <li>Gestión de pipeline de candidatos pasivos con foco en experiencia del candidato.</li>
+        </ul>
+        <div class="ficha-tags"><span class="tag">Boolean Search</span><span class="tag">X-Ray</span><span class="tag">Behavioral Screening</span></div>
+      </div>
+    </div>
+
+    <div class="ficha">
+      <div class="ficha-label">IT Sourcing</div>
+      <div>
+        <div class="ficha-role">IT Sourcer — Independiente</div>
+        <div class="ficha-org">Trabajadora Autónoma</div>
+        <div class="ficha-period">ENE 2024 – PRESENTE · REMOTO</div>
+        <ul class="ficha-points">
+          <li>Búsquedas avanzadas para perfiles de Desarrolladores, DevOps y Data Engineers.</li>
+          <li>Mapeo del sector IT: empresas clave y tendencias de compensación.</li>
+          <li>Construcción de base de datos propia de candidatos pasivos con comunicación personalizada.</li>
+        </ul>
+        <div class="ficha-tags"><span class="tag amber">Candidate Engagement</span><span class="tag">Market Mapping</span></div>
+      </div>
+    </div>
+
+    <div class="ficha">
+      <div class="ficha-label">Bienestar / RRHH</div>
+      <div>
+        <div class="ficha-role">Psicóloga de Bienestar</div>
+        <div class="ficha-org">Alorica</div>
+        <div class="ficha-period">ENE 2024 – ENE 2025 · MEDELLÍN</div>
+        <ul class="ficha-points">
+          <li>Diseño y evaluación de procesos de selección por competencias; aplicación de pruebas psicotécnicas.</li>
+          <li>Programas de bienestar laboral, clima organizacional y salud mental en el trabajo.</li>
+          <li>Capacitación en liderazgo, comunicación asertiva y trabajo en equipo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ficha">
+      <div class="ficha-label">Bienestar / RRHH</div>
+      <div>
+        <div class="ficha-role">Auxiliar de RR. HH.</div>
+        <div class="ficha-org">3D Ready</div>
+        <div class="ficha-period">ENE 2022 – ENE 2023 · MEDELLÍN</div>
+        <ul class="ficha-points">
+          <li>Reclutamiento y selección: revisión de hojas de vida, pruebas psicotécnicas, informes psicolaborales.</li>
+          <li>Estrategias de bienestar organizacional y prevención de burnout.</li>
+          <li>Procesos de inducción y reinducción para nuevos colaboradores.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ficha">
+      <div class="ficha-label">Clínica</div>
+      <div>
+        <div class="ficha-role">Psicóloga Clínica y de Bienestar</div>
+        <div class="ficha-org">Consultorio Privado</div>
+        <div class="ficha-period">MAR 2024 – PRESENTE · MEDELLÍN · PART-TIME</div>
+        <ul class="ficha-points">
+          <li>Planes psicoterapéuticos individualizados con enfoque integrativo.</li>
+          <li>Programas de Promoción y Prevención (PyP) en salud mental para distintos grupos poblacionales.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ficha">
+      <div class="ficha-label">Experiencia previa</div>
+      <div>
+        <ul class="ficha-points" style="margin-top:0;">
+          <li><strong style="color:var(--ink); font-weight:600;">Psicóloga de Bienestar</strong> — Universidad CES (2023): acompañamiento académico-emocional y prevención de riesgos psicosociales.</li>
+          <li><strong style="color:var(--ink); font-weight:600;">Psicóloga Clínica</strong> — Indeportes Antioquia (2023): atención a deportistas, manejo de presión competitiva y trabajo interdisciplinario.</li>
+          <li><strong style="color:var(--ink); font-weight:600;">Asesora Comercial</strong> — Centro Nacional de Consultoría (2021).</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competencias">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Competencias</h2></div>
+    <p class="sec-sub"></p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Sourcing técnico</h3>
+        <p>Boolean Search, X-Ray Search, LinkedIn Recruiter, mapeo de mercado IT.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Evaluación de talento</h3>
+        <p>Entrevistas por competencias, pruebas psicotécnicas, behavioral screening, análisis de fit cultural.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Gestión de pipeline</h3>
+        <p>Candidate engagement, base de datos propia de candidatos pasivos, experiencia del candidato.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Bienestar organizacional</h3>
+        <p>Diseño de programas PyP, clima laboral, prevención de burnout, salud mental en el trabajo.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Formación y facilitación</h3>
+        <p>Talleres de habilidades blandas, liderazgo, comunicación asertiva, manejo del estrés.</p>
+      </div>
+      <div class="skill-card">
+        <h3>Idiomas</h3>
+        <p>Español (nativo) · Inglés C1 — EF SET 63/100.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formacion">
+  <div class="wrap">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Formación y certificaciones</h2></div>
+    <div class="edu-row">
+      <div><div class="deg">Psicología</div><div class="org">Universidad Católica Luis Amigó (FUNLAM)</div></div>
+      <div class="yr">2018 – 2022</div>
+    </div>
+    <div class="edu-row">
+      <div><div class="deg">Primera Ayuda Psicológica en Contextos de Emergencias (PAP)</div><div class="org">Pan American Health Organization</div></div>
+      <div class="yr">2024</div>
+    </div>
+    <div class="edu-row">
+      <div><div class="deg">EF SET English Certificate — 63/100 (C1 Advanced)</div><div class="org">EF Standard English Test</div></div>
+      <div class="yr">2024</div>
+    </div>
+    <div class="edu-row">
+      <div><div class="deg">Neuropsicopedagogía en el Contexto Escolar</div><div class="org">Universidad Católica Luis Amigó</div></div>
+      <div class="yr">2021</div>
+    </div>
+    <div class="edu-row">
+      <div><div class="deg">Violencias Basadas en Género</div><div class="org">Universidad Católica Luis Amigó</div></div>
+      <div class="yr">2021</div>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="contact-card">
+      <div>
+        <h2>Conversemos.</h2>
+        <p>Disponible para roles remotos de IT Sourcing, Tech Recruiting, HR Assistant o posiciones híbridas de talento y bienestar organizacional.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:isabel.manotasnu@amigo.edu.co">isabel.manotasnu@amigo.edu.co</a>
+        <a href="https://www.linkedin.com/in/isabelcristina-manotas-n%C3%BA%C3%B1ez-473b721a0" target="_blank" rel="noopener">linkedin.com/in/isabelcristina-manotas-núñez</a>
+        <a href="#" style="cursor:default;">Medellín, Colombia · Disponible para remoto</a>
+      </div>
+    </div>
+    <p class="fine">PORTAFOLIO PROFESIONAL · ACTUALIZADO 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
